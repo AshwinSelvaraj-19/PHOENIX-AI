@@ -1,4 +1,4 @@
-# ARTEX MCP Stdio Server (`artex-mcp-server`)
+# PHOENIX AI MCP Stdio Server (`artex-mcp-server`)
 
 `cmd/artex-mcp-server` exposes a running ARTEX instance over the Model Context Protocol (MCP) JSON-RPC 2.0 stdio transport so external MCP clients and IDEs can inspect companies, tasks, coverage, findings, egress posture, and reports, or start tasks and finding retests via ARTEX's authenticated HTTP API.
 

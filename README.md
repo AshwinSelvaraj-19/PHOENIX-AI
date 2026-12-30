@@ -48,6 +48,42 @@ docker compose logs artex | grep "Setup token"
 
 On Docker Desktop (Windows/macOS) add the overlay: `docker compose -f docker-compose.yml -f docker-compose.desktop.yml up -d`. Full details: [INSTALL.md](INSTALL.md) (upstream ARTEX install guide; service/env names unchanged).
 
+## Windows (Docker Desktop)
+
+PowerShell, with Docker Desktop running:
+
+```powershell
+git clone https://github.com/AshwinSelvaraj-19/PHOENIX-AI.git
+cd PHOENIX-AI
+Copy-Item .env.example .env   # then edit .env: set POSTGRES_PASSWORD and ARTEX_RUNNER_TOKEN
+docker compose build artex artex-runner
+docker compose --profile build-only build artex-worker artex-egress-proxy
+docker compose -f docker-compose.yml -f docker-compose.desktop.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.desktop.yml logs artex | Select-String "Setup token"
+```
+
+The Desktop overlay (`docker-compose.desktop.yml`) is required on Windows/macOS, otherwise the
+panel container can restart-loop on the isolation self-test. Use the same `-f` pair for later
+`logs`/`down` commands. Open **http://localhost:8787**, paste the one-time setup token from the
+log, then set the console password (login username stays `ARTEX`, an internal identifier).
+
+## LLM: TokenRouter DeepSeek (free model)
+
+PHOENIX AI supports any OpenAI-compatible endpoint. For TokenRouter's free DeepSeek model, set
+in `.env` (key stays in `.env`/UI settings only — never commit it):
+
+```bash
+ARTEX_LLM_PROVIDER=openai
+ARTEX_LLM_BASE_URL=https://api.tokenrouter.com/v1
+ARTEX_LLM_MODEL=deepseek/deepseek-v4.1-flash-1214-free
+OPENAI_API_KEY=<your TokenRouter key>
+```
+
+Or configure it after first login in **System → LLM**: provider OpenAI-compatible, base URL
+`https://api.tokenrouter.com/v1`, model `deepseek/deepseek-v4.1-flash-1214-free`, your key.
+Recreate the panel container after `.env` edits (`docker compose ... up -d`); a plain restart
+keeps the old environment.
+
 ## Documentation
 
 Upstream ARTEX documentation in this repo still applies: [INSTALL.md](INSTALL.md) · [SECURITY.md](SECURITY.md) · `docs/`.

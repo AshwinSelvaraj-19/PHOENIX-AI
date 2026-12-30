@@ -26,10 +26,10 @@ Install into a dedicated chain so cleanup is atomic:
 ```bash
 # Requires root or CAP_NET_ADMIN
 sudo iptables -t nat -N ARTEX_TRANSPARENT
-# Never redirect ARTEX's own outbound dials or loopback traffic
+# Never redirect PHOENIX AI's own outbound dials or loopback traffic
 sudo iptables -t nat -A ARTEX_TRANSPARENT -m owner --uid-owner artex -j RETURN
 sudo iptables -t nat -A ARTEX_TRANSPARENT -d 127.0.0.0/8 -j RETURN
-# Example: redirect outbound TCP to lab target 198.51.100.0/24 into ARTEX on 127.0.0.1:1081
+# Example: redirect outbound TCP to lab target 198.51.100.0/24 into PHOENIX AI on 127.0.0.1:1081
 sudo iptables -t nat -A ARTEX_TRANSPARENT -p tcp -d 198.51.100.0/24 -j REDIRECT --to-ports 1081
 sudo iptables -t nat -A OUTPUT -p tcp -j ARTEX_TRANSPARENT
 ```

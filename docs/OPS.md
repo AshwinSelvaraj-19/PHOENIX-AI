@@ -1,4 +1,4 @@
-# ARTEX operations
+# PHOENIX AI operations
 
 ## 1. Startup
 

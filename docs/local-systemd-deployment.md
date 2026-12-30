@@ -1,4 +1,4 @@
-# Local ARTEX systemd deployment
+# Local PHOENIX AI systemd deployment
 
 This guide describes how to deploy ARTEX locally under `systemd` using the example unit at `docs/examples/artex.service`.
 

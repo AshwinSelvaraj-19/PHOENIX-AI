@@ -1,4 +1,4 @@
-# ARTEX Sandbox MVP (`docker-compose.sandbox.yml`)
+# PHOENIX AI Sandbox MVP (`docker-compose.sandbox.yml`)
 
 The sandbox overlay separates the privileged **panel** (`artex`, holding
 PostgreSQL credentials, `jwt.key`, `secret.key`, `config.json`, and LLM keys)

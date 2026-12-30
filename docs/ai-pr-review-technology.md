@@ -1,4 +1,4 @@
-# AI PR Review: REA Analysis and ARTEX Integration Plan
+# AI PR Review: REA Analysis and PHOENIX AI Integration Plan
 
 Status: research + design. No source code, prompts, or proprietary assets from the reference product are reproduced here. The analysis is based on a public client bundle observed with REA, the authenticated UI of a trial organization, and the vendor's public documentation and marketing pages. Field and enum names below come from generated client schemas and are evidence of the wire/data model, not a copy of server code.
 
@@ -169,7 +169,7 @@ The remediation docs and fix schema agree:
 
 Fix record: `base_commit_sha`, `unified_diff`, `commit_message`, `pr_title`, `pr_body`, `reason`, `summary`, `cost_usd`, `task_id_cli`, and verification `{notes, reproduced, regression_test_added, test_command, test_output}`. Fix status: `dispatched`, `pr_created`, `no_fix`, `false_positive`, `failed`, `stopped_cap_exceeded`, `pr_closed`. Verification: `not_requested`, `pending`, `verified_fixed`, `not_fixed`.
 
-## 5. Data model worth mirroring in ARTEX
+## 5. Data model worth mirroring in PHOENIX AI
 
 These are client field names, not a server schema. They are still a useful target model.
 
@@ -196,7 +196,7 @@ For ARTEX this means the check runner must separate:
 
 Keeping those independent avoids the common mistake of failing a check because the scanner crashed, or passing it because a finding was dismissed in the platform but not recomputed.
 
-## 7. ARTEX integration blueprint
+## 7. PHOENIX AI integration blueprint
 
 ARTEX today is an autonomous pentest system: Go backend, Next.js UI, PostgreSQL, dual graph (assets + exploration), planner/worker agents, traffic proxy, findings, and retests. It does **not** have a GitHub PR review subsystem. The following design adds one without turning ARTEX into a full static-analysis platform on day one.
 
@@ -322,7 +322,7 @@ Do not claim full-program reachability when the call graph is partial. Record `u
 - **Config trust**: read `.artex/config.yaml` from the default branch, not the PR head; invalid config fails open.
 - **Audit**: store the check conclusion, policy threshold, finding dispositions, and recomputation timestamps.
 
-### 7.11 Reuse map for ARTEX
+### 7.11 Reuse map for PHOENIX AI
 
 | ARTEX component | Reuse |
 | --- | --- |
@@ -366,7 +366,7 @@ Target URLs + auth instructions, browser verification, dynamic verdict/evidence,
 - No repository code executes outside the sandbox.
 - All state transitions are visible and auditable.
 
-## 8. Mapping: Reference behavior → ARTEX implementation
+## 8. Mapping: Reference behavior → PHOENIX AI implementation
 
 | Reference behavior | ARTEX implementation |
 | --- | --- |

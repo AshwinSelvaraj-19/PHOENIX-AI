@@ -1,4 +1,4 @@
-# ARTEX architecture (code-level companion)
+# PHOENIX AI architecture (code-level companion)
 
 The README's [Architecture](https://github.com/BaaRai/ARTEX#architecture) section has the
 component diagram and the 10,000-foot view. This document records the code-level map,

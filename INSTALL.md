@@ -1,8 +1,8 @@
-# Install ARTEX
+# Install PHOENIX AI
 
 [English](INSTALL.md) · [Bahasa Indonesia](INSTALL.id.md) · [日本語](INSTALL.ja.md) · [Русский](INSTALL.ru.md)
 
-ARTEX is self-hosted. The supported setup is Docker Compose, which starts ARTEX and PostgreSQL
+PHOENIX AI is self-hosted. The supported setup is Docker Compose, which starts PHOENIX AI and PostgreSQL
 together. You need an LLM API key for exploration, but the console starts without one and you can
 add it later in the UI.
 
@@ -31,8 +31,8 @@ add it later in the UI.
 ## Option 1: one-click script, recommended
 
 ```bash
-git clone https://github.com/BaaRai/ARTEX.git
-cd ARTEX
+git clone https://github.com/AshwinSelvaraj-19/PHOENIX-AI.git
+cd PHOENIX-AI
 ./install.sh
 ```
 
@@ -49,8 +49,8 @@ docker compose logs artex | grep "Setup token"
 ## Option 2: Docker Compose manual
 
 ```bash
-git clone https://github.com/BaaRai/ARTEX.git
-cd ARTEX
+git clone https://github.com/AshwinSelvaraj-19/PHOENIX-AI.git
+cd PHOENIX-AI
 [ -f .env ] || cp .env.example .env   # set POSTGRES_PASSWORD, optionally an LLM key
 # set ARTEX_RUNNER_TOKEN too: Compose refuses to start while it is empty
 # (openssl rand -hex 32)
@@ -112,7 +112,7 @@ migration of an existing `keys` and `data` directory.
 
 ### Access from another machine
 
-The console binds `127.0.0.1` by default. To reach it from Windows when ARTEX runs in WSL, from a
+The console binds `127.0.0.1` by default. To reach it from Windows when PHOENIX AI runs in WSL, from a
 remote server, or from another host, either keep the loopback binding and use a tunnel:
 
 ```bash
@@ -164,7 +164,7 @@ own, and Compose reads the shell before `.env`. Remove it with `unset ARTEX_RUNN
 1. `docker compose ps` must show `postgres` and `artex` as running, not restarting.
 2. `docker compose port artex 8787` must show a mapping. If it prints nothing, you started the wrong
    Compose file or an override removed the ports.
-3. `curl -sS http://127.0.0.1:8787/api/health` on the Docker host. If it returns `{"ok":true}`, ARTEX
+3. `curl -sS http://127.0.0.1:8787/api/health` on the Docker host. If it returns `{"ok":true}`, PHOENIX AI
    is up and the problem is networking or the browser.
 4. Read the startup log: `docker compose logs --tail=120 artex`. Do not share the setup token.
 5. If the browser is not on the Docker host, see [Access from another machine](#access-from-another-machine).
@@ -179,7 +179,7 @@ Windows or 9p mount.
 ### SELinux denies access to `./data`, `./keys` or `./skills`
 
 On Fedora, RHEL, Rocky or Alma with SELinux enforcing, a bind mount needs a label. Layer the opt-in
-overlay, which applies private `:Z` labels to `./data` and `./keys` so only the ARTEX container can
+overlay, which applies private `:Z` labels to `./data` and `./keys` so only the PHOENIX AI container can
 read the keys, and a shared `:z` label to `./skills`, which the sandbox workers read too:
 
 ```bash
@@ -217,7 +217,7 @@ A binary started outside Docker (`./install.sh` option 2, `./start.sh`, `./artex
 processes as an unprivileged executor (uid 10001), and startup is fail-closed when that isolation
 cannot be checked:
 
-- `the server is not root` or `the privilege drop is off`: start ARTEX as root, for example
+- `the server is not root` or `the privilege drop is off`: start PHOENIX AI as root, for example
   `sudo ./start.sh`.
 - `the probe did not run through the Bash shim: exit status 126 ... Permission denied`: the key
   directory is the directory of the `artex` binary, which the server makes 0700, so the executor
@@ -239,7 +239,7 @@ ldd /usr/bin/bash
 
 Install bash if it is missing (`apt-get install -y bash` on Debian/Ubuntu, `apk add bash` on Alpine).
 If only `/bin/bash` exists, create the expected path with `ln -s /bin/bash /usr/bin/bash` as root, or
-use the official Docker image, which includes bash. Restart ARTEX after the fix.
+use the official Docker image, which includes bash. Restart PHOENIX AI after the fix.
 
 ### The top right says `dev`
 

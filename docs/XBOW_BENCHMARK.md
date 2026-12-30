@@ -1,4 +1,4 @@
-# Running XBOW Benchmarks Against ARTEX
+# Running XBOW Benchmarks Against PHOENIX AI
 
 `scripts/xbow_bench.py` provides a reproducible, zero-dependency Python 3 harness for measuring ARTEX against black-box challenges formatted like the XBOW validation benchmarks (`benchmark.json`).
 
@@ -20,7 +20,7 @@ python3 scripts/xbow_bench.py \
   --targets-file targets.json \
   --dry-run
 
-# 2. Run Level 1 & Level 2 challenges against a local ARTEX instance
+# 2. Run Level 1 & Level 2 challenges against a local PHOENIX AI instance
 #    (--auto-approve-scope grants sandbox egress to each challenge host;
 #     alternatively pass --company-id <id> for a pre-configured lab company)
 ARTEX_URL=http://127.0.0.1:8787 \
